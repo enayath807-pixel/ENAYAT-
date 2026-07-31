@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Hello World!</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend Day, My Cookie! ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ==================== GLOBAL STYLES ==================== */
+        :root {
+            --bg-black: #0a0a0c;
+            --card-bg: #141419;
+            --accent-gold: #d4af37;
+            --accent-rose: #e84393;
+            --text-light: #f5f5f7;
+            --text-muted: #a1a1a6;
+            --font-serif: 'Cinzel', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ambient Background Glow */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 30%, rgba(232, 67, 147, 0.08) 0%, rgba(10, 10, 12, 1) 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ==================== INTRO CURTAIN SCREEN ==================== */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .envelope-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(232, 67, 147, 0.2);
+            max-width: 450px;
+            width: 90%;
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 15px rgba(232, 67, 147, 0.2); }
+            100% { box-shadow: 0 0 35px rgba(232, 67, 147, 0.5), 0 0 10px rgba(212, 175, 55, 0.3); }
+        }
+
+        .intro-title {
+            font-family: var(--font-script);
+            font-size: 3.5rem;
+            color: var(--accent-rose);
+            margin-bottom: 10px;
+        }
+
+        .intro-subtitle {
+            font-family: var(--font-serif);
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, var(--accent-rose), var(--accent-gold));
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1rem;
+            font-family: var(--font-serif);
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(232, 67, 147, 0.4);
+        }
+
+        .open-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.6);
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        #main-content {
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px 80px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+
+        .nicknames-banner {
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .main-title {
+            font-family: var(--font-script);
+            font-size: 4.5rem;
+            color: var(--accent-rose);
+            line-height: 1.1;
+            text-shadow: 0 0 20px rgba(232, 67, 147, 0.3);
+        }
+
+        .sub-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        .section-heading {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* ==================== TOGETHER SINCE TIMER ==================== */
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .timer-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 15px 20px;
+            min-width: 90px;
+            text-align: center;
+        }
+
+        .timer-val {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--accent-rose);
+            font-weight: 700;
+        }
+
+        .timer-lbl {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ==================== MUSIC PLAYER CARD ==================== */
+        .music-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(232, 67, 147, 0.05);
+            border: 1px solid rgba(232, 67, 147, 0.2);
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .music-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .music-disc {
+            font-size: 2rem;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .music-btn {
+            background: var(--accent-rose);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: var(--font-serif);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* ==================== POETRY SECTION ==================== */
+        .poem-container {
+            text-align: center;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: #e0e0e0;
+            font-style: italic;
+            white-space: pre-line;
+            line-height: 2.2;
+        }
+
+        .poem-highlight {
+            color: var(--accent-rose);
+            font-family: var(--font-script);
+            font-size: 2.2rem;
+            font-style: normal;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* ==================== LOVE JAR ==================== */
+        .jar-wrapper {
+            text-align: center;
+        }
+
+        .jar-icon {
+            font-size: 5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: inline-block;
+            user-select: none;
+        }
+
+        .jar-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .note-display {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px dashed var(--accent-gold);
+            border-radius: 12px;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--text-light);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        /* ==================== SPIN WHEEL ==================== */
+        .wheel-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .wheel-pointer {
+            width: 0; 
+            height: 0; 
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 25px solid var(--accent-rose);
+            z-index: 10;
+            margin-bottom: -10px;
+        }
+
+        #wheel-canvas {
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            max-width: 100%;
+        }
+
+        .spin-btn {
+            margin-top: 20px;
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .spin-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--accent-gold);
+        }
+
+        /* ==================== TIMELINE ==================== */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+            width: 50%;
+            padding: 0 20px;
+        }
+
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; text-align: left; }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--accent-rose);
+            border-radius: 50%;
+            position: absolute;
+            top: 5px;
+            box-shadow: 0 0 10px var(--accent-rose);
+        }
+
+        .left .timeline-dot { right: -8px; }
+        .right .timeline-dot { left: -8px; }
+
+        .timeline-date {
+            font-family: var(--font-serif);
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .timeline-content {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        /* ==================== MINI GAMES & QUIZ ==================== */
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .quiz-option:hover {
+            background: rgba(232, 67, 147, 0.15);
+            border-color: var(--accent-rose);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            background: rgba(46, 204, 113, 0.2) !important;
+            border-color: #2ecc71 !important;
+            color: #2ecc71;
+        }
+
+        .quiz-option.wrong {
+            background: rgba(231, 76, 60, 0.2) !important;
+            border-color: #e74c3c !important;
+            color: #e74c3c;
+        }
+
+        #game-canvas-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            touch-action: none;
+        }
+
+        .game-score {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-family: var(--font-serif);
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            z-index: 10;
+        }
+
+        .start-game-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--accent-rose);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-family: var(--font-serif);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .momo-item {
+            position: absolute;
+            font-size: 2rem;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        .basket {
+            position: absolute;
+            bottom: 10px;
+            width: 80px;
+            height: 15px;
+            background: var(--accent-gold);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--accent-rose);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-title { font-size: 3.2rem; }
+            .intro-title { font-size: 2.8rem; }
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; text-align: left !important; }
+            .timeline-item.right { left: 0; }
+            .left .timeline-dot, .right .timeline-dot { left: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element for "Until I Found You" -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://ia601608.us.archive.org/24/items/stephen-sanchez-until-i-found-you/Stephen%20Sanchez%20-%20Until%20I%20Found%20You.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="bg-glow"></div>
+
+    <!-- 1. INTRO / CURTAIN OPENING SCREEN -->
+    <div id="intro-screen">
+        <div class="envelope-box">
+            <p class="intro-subtitle">A Special Message For</p>
+            <h1 class="intro-title">My Gungun</h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">
+                Happy Girlfriend Day, my love. I built a tiny world for you right here...
+            </p>
+            <button class="open-btn" onclick="openWebsite()">ENTER OUR WORLD ✨</button>
+        </div>
+    </div>
+
+    <!-- 2. MAIN WEBSITE CONTENT -->
+    <div id="main-content">
+
+        <!-- HEADER -->
+        <header>
+            <div class="nicknames-banner">Baby • Buggu • Jaanu • My Cookie • Future Wifey</div>
+            <h1 class="main-title">Happy Girlfriend Day</h1>
+            <p class="sub-title">To the girl who holds my entire heart in her hands.</p>
+        </header>
+
+        <!-- SONG DEDICATION BAR -->
+        <div class="music-card">
+            <div class="music-info">
+                <div class="music-disc">🎵</div>
+                <div>
+                    <h4 style="color: var(--accent-gold); font-family: var(--font-serif);">Until I Found You</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">The song that will always remind me of you ❤️</p>
+                </div>
+            </div>
+            <button class="music-btn" id="music-toggle-btn" onclick="toggleMusic()">Pause Song ⏸️</button>
+        </div>
+
+        <!-- TOGETHER SINCE TIMER -->
+        <section class="section-card">
+            <h2 class="section-heading">Together Since...</h2>
+            <div class="timer-container">
+                <div class="timer-box"><div class="timer-val" id="days">0</div><div class="timer-lbl">Days</div></div>
+                <div class="timer-box"><div class="timer-val" id="hours">0</div><div class="timer-lbl">Hours</div></div>
+                <div class="timer-box"><div class="timer-val" id="minutes">0</div><div class="timer-lbl">Minutes</div></div>
+                <div class="timer-box"><div class="timer-val" id="seconds">0</div><div class="timer-lbl">Seconds</div></div>
+            </div>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: 15px;">
+                Counting every single second since December 11, 2024 ✨
+            </p>
+        </section>
+
+        <!-- POETRY DEDICATION SECTION -->
+        <section class="section-card">
+            <h2 class="section-heading">Beyond Words</h2>
+            <div class="poem-container">
+                They say perfection is a myth, but then I look at you.
+                In your dark aesthetic, elegant and bold,
+                You wear the color black like a starry midnight canvas.
+                
+                <span class="poem-highlight">Your Eyes & Your Lips</span>
+                
+                Your eyes hold galaxies I could lose myself in forever,
+                Your hair flows like poetry written by the stars.
+                And your lips... a sweet temptation,
+                A divine magic I wish I could kiss every single second of the day.
+                
+                You are my endless journey, my favorite destination,
+                My traveler heart, and my ultimate home.
+            </div>
+        </section>
+
+        <!-- LOVE JAR SECTION -->
+        <section class="section-card">
+            <h2 class="section-heading">The Memory & Love Jar 🏺</h2>
+            <div class="jar-wrapper">
+                <div class="jar-icon" onclick="openLoveJar()">🫙</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">
+                    Touch the jar to pull out a secret note written for you!
+                </p>
+                <div class="note-display" id="jar-note">
+                    Tap the jar above to read a note... ✨
+                </div>
+            </div>
+        </section>
+
+        <!-- SPIN WHEEL DATE NIGHT SECTION -->
+        <section class="section-card">
+            <h2 class="section-heading">Our Next Date Night Wheel 🎡</h2>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                Can't decide what we should do next? Spin the wheel and let fate decide!
+            </p>
+            <div class="wheel-container">
+                <div class="wheel-pointer"></div>
+                <canvas id="wheel-canvas" width="300" height="300"></canvas>
+                <button class="spin-btn" onclick="spinWheel()">SPIN THE WHEEL!</button>
+            </div>
+        </section>
+
+        <!-- OUR STORY TIMELINE -->
+        <section class="section-card">
+            <h2 class="section-heading">Our Unbreakable Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">The Beginning</div>
+                    <div class="timeline-content">We first met and started as best friends, completely unaware of how deeply our souls would align.</div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Falling For You</div>
+                    <div class="timeline-content">I fell in love with you first. Shortly after, you confessed that your heart belonged to me too.</div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">December 11, 2024</div>
+                    <div class="timeline-content">Our official Anniversary date! The moment we bound our worlds together.</div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Through The Storms</div>
+                    <div class="timeline-content">We faced struggles and even separated for a little while... but true love always finds its way back home.</div>
+                </div>
+            </div>
+            <p style="text-align: center; color: var(--accent-gold); font-family: var(--font-serif); margin-top: 20px;">
+                "No matter where life takes us, you will forever be the absolute best memory of my life."
+            </p>
+        </section>
+
+        <!-- MINI GAME: CATCH THE MOMOS -->
+        <section class="section-card">
+            <h2 class="section-heading">Game 1: Catch Momos For Cookie! 🥟</h2>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                Since you love eating momos more than anything, catch as many as you can! (Move mouse/finger to control)
+            </p>
+            <div id="game-canvas-container">
+                <div class="game-score" id="score-display">Momos Caught: 0</div>
+                <button class="start-game-btn" id="start-game-btn" onclick="startGame()">Start Catching!</button>
+                <div class="basket" id="basket" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- MINI GAME 2: LOVE QUIZ -->
+        <section class="section-card">
+            <h2 class="section-heading">Game 2: How Well Do You Know Us? 💖</h2>
+            <div id="quiz-container">
+                <p id="quiz-question" style="font-size: 1.1rem; margin-bottom: 20px; font-weight: 600;"></p>
+                <div id="quiz-options"></div>
+            </div>
+        </section>
+
+        <!-- FINAL ROMANTIC MESSAGE -->
+        <section class="section-card" style="text-align: center;">
+            <h2 class="section-heading">To My Future Wifey</h2>
+            <p style="font-size: 1.1rem; color: var(--text-light); line-height: 1.8; margin-bottom: 20px;">
+                Gungun, life with you is a beautiful ride filled with travel dreams, late-night momo cravings, and endless laughter. Thank you for coming back into my life and choosing us. Happy Girlfriend Day, my Buggu, my Jaanu, my forever.
+            </p>
+            <div style="font-family: var(--font-script); font-size: 3rem; color: var(--accent-rose);">
+                I Love You Forever ❤️
+            </div>
+        </section>
+
+        <footer>
+            Crafted with all my heart for <span>Gungun</span> | Happy Girlfriend Day!
+        </footer>
+
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const audio = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle-btn');
+
+        // --- 1. OPEN WEBSITE ANIMATION & MUSIC PLAY ---
+        function openWebsite() {
+            const intro = document.getElementById('intro-screen');
+            const main = document.getElementById('main-content');
+            
+            // Play Music automatically upon user interaction
+            audio.play().catch(e => console.log("Audio play blocked by browser:", e));
+
+            // Confetti Blast
+            confetti({
+                particleCount: 120,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            intro.style.transform = 'translateY(-100%)';
+            intro.style.opacity = '0';
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+                main.style.opacity = '1';
+            }, 1000);
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.innerText = "Pause Song ⏸️";
+            } else {
+                audio.pause();
+                musicBtn.innerText = "Play Song ▶️";
+            }
+        }
+
+        // --- 2. TOGETHER SINCE TIMER ---
+        const startDate = new Date('December 11, 2024 00:00:00').getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const difference = now - startDate;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // --- 3. LOVE JAR NOTES ---
+        const jarNotes = [
+            "I love how your smile lights up even my darkest days. ✨",
+            "You look effortlessly gorgeous every single time you wear black. 🖤",
+            "I promise to buy you piping hot momos whenever you crave them! 🥟",
+            "No matter how hard life gets, finding my way back to you was my best decision.",
+            "You're not just my girlfriend, you're my future wifey. 💍",
+            "Your eyes hold a galaxy that I will never get tired of staring into.",
+            "I love you more today than yesterday, and even less than I will tomorrow. ❤️"
+        ];
+
+        function openLoveJar() {
+            const display = document.getElementById('jar-note');
+            const randomNote = jarNotes[Math.floor(Math.random() * jarNotes.length)];
+            
+            display.style.opacity = '0';
+            setTimeout(() => {
+                display.innerText = `"${randomNote}"`;
+                display.style.opacity = '1';
+            }, 200);
+
+            confetti({
+                particleCount: 30,
+                spread: 40,
+                origin: { y: 0.6 }
+            });
+        }
+
+        // --- 4. SPIN WHEEL DATE NIGHT ---
+        const wheelCanvas = document.getElementById('wheel-canvas');
+        const ctx = wheelCanvas.getContext('2d');
+        const options = ["Momo Date 🥟", "Late Night Drive 🚗", "Movie & Hugs 🎬", "Stargazing 🌌", "Shopping Trip 🛍️", "Long Walk 🌙"];
+        const colors = ["#e84393", "#d4af37", "#141419", "#e84393", "#d4af37", "#141419"];
+        
+        let startAngle = 0;
+        const arc = Math.PI / (options.length / 2);
+        let spinTimeout = null;
+        let spinTime = 0;
+        let spinTimeTotal = 0;
+
+        function drawWheel() {
+            ctx.clearRect(0, 0, 300, 300);
+            for(let i = 0; i < options.length; i++) {
+                const angle = startAngle + i * arc;
+                ctx.fillStyle = colors[i];
+                ctx.beginPath();
+                ctx.arc(150, 150, 140, angle, angle + arc, false);
+                ctx.arc(150, 150, 0, angle + arc, angle, true);
+                ctx.fill();
+
+                ctx.save();
+                ctx.fillStyle = "#ffffff";
+                ctx.translate(150 + Math.cos(angle + arc / 2) * 90, 150 + Math.sin(angle + arc / 2) * 90);
+                ctx.rotate(angle + arc / 2 + Math.PI / 2);
+                ctx.font = "bold 12px Montserrat";
+                ctx.fillText(options[i], -ctx.measureText(options[i]).width / 2, 0);
+                ctx.restore();
+            }
+        }
+
+        function spinWheel() {
+            spinTime = 0;
+            spinTimeTotal = Math.random() * 3000 + 4000;
+            rotateWheel();
+        }
+
+        function rotateWheel() {
+            spinTime += 30;
+            if(spinTime >= spinTimeTotal) {
+                stopRotateWheel();
+                return;
+            }
+            const spinAngle = (spinTimeTotal - spinTime) / spinTimeTotal * 20;
+            startAngle += (spinAngle * Math.PI / 180);
+            drawWheel();
+            spinTimeout = setTimeout(rotateWheel, 30);
+        }
+
+        function stopRotateWheel() {
+            clearTimeout(spinTimeout);
+            const degrees = startAngle * 180 / Math.PI + 90;
+            const arcd = arc * 180 / Math.PI;
+            const index = Math.floor((360 - degrees % 360) / arcd);
+            confetti({ particleCount: 60, spread: 60, origin: { y: 0.6 } });
+        }
+        drawWheel();
+
+        // --- 5. CATCH THE MOMOS GAME ---
+        const gameContainer = document.getElementById('game-canvas-container');
+        const basket = document.getElementById('basket');
+        const scoreDisplay = document.getElementById('score-display');
+        const startBtn = document.getElementById('start-game-btn');
+        
+        let score = 0;
+        let gameActive = false;
+        let basketX = 0;
+        let spawnInterval;
+
+        function startGame() {
+            score = 0;
+            gameActive = true;
+            scoreDisplay.innerText = "Momos Caught: " + score;
+            startBtn.style.display = 'none';
+            basket.style.display = 'block';
+            
+            basketX = gameContainer.offsetWidth / 2 - 40;
+            basket.style.left = basketX + 'px';
+
+            gameContainer.addEventListener('mousemove', moveBasket);
+            gameContainer.addEventListener('touchmove', moveBasketTouch, { passive: false });
+
+            spawnInterval = setInterval(spawnMomo, 800);
+        }
+
+        function moveBasket(e) {
+            const rect = gameContainer.getBoundingClientRect();
+            basketX = e.clientX - rect.left - 40;
+            clampAndMoveBasket();
+        }
+
+        function moveBasketTouch(e) {
+            e.preventDefault();
+            const rect = gameContainer.getBoundingClientRect();
+            basketX = e.touches[0].clientX - rect.left - 40;
+            clampAndMoveBasket();
+        }
+
+        function clampAndMoveBasket() {
+            if (basketX < 0) basketX = 0;
+            if (basketX > gameContainer.offsetWidth - 80) basketX = gameContainer.offsetWidth - 80;
+            basket.style.left = basketX + 'px';
+        }
+
+        function spawnMomo() {
+            if (!gameActive) return;
+            const momo = document.createElement('div');
+            momo.classList.add('momo-item');
+            momo.innerText = '🥟';
+            momo.style.left = Math.random() * (gameContainer.offsetWidth - 30) + 'px';
+            momo.style.top = '0px';
+            gameContainer.appendChild(momo);
+
+            let top = 0;
+            const fallInterval = setInterval(() => {
+                if (!gameActive) {
+                    clearInterval(fallInterval);
+                    momo.remove();
+                    return;
+                }
+                top += 4;
+                momo.style.top = top + 'px';
+
+                const basketTop = gameContainer.offsetHeight - 25;
+                if (top >= basketTop - 20 && top <= basketTop) {
+                    const momoX = parseFloat(momo.style.left);
+                    if (momoX >= basketX - 15 && momoX <= basketX + 75) {
+                        score++;
+                        scoreDisplay.innerText = "Momos Caught: " + score;
+                        clearInterval(fallInterval);
+                        momo.remove();
+
+                        if (score === 10) {
+                            endGame();
+                        }
+                    }
+                }
+
+                if (top > gameContainer.offsetHeight) {
+                    clearInterval(fallInterval);
+                    momo.remove();
+                }
+            }, 20);
+        }
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(spawnInterval);
+            basket.style.display = 'none';
+            startBtn.style.display = 'block';
+            startBtn.innerText = "You Won My Heart Again! Play Again?";
+            confetti({ particleCount: 100, spread: 60, origin: { y: 0.7 } });
+        }
+
+        // --- 6. LOVE QUIZ GAME ---
+        const quizData = [
+            {
+                question: "What is your absolute favorite color to wear?",
+                options: ["Pink", "Pitch Black 🖤", "Red", "White"],
+                correct: 1
+            },
+            {
+                question: "What food can turn any bad day into a good one for you?",
+                options: ["Pizza", "Burgers", "Hot Piping Momos 🥟", "Pasta"],
+                correct: 2
+            },
+            {
+                question: "When is our official Anniversary date?",
+                options: ["11 December 2024 ❤️", "14 February 2024", "01 January 2025", "10 November 2024"],
+                correct: 0
+            },
+            {
+                question: "Who fell in love first in our story?",
+                options: ["You did!", "Me first, then you confessed! 💕", "It happened at the exact same second", "Neither, it was magic"],
+                correct: 1
+            }
+        ];
+
+        let currentQuizIndex = 0;
+
+        function loadQuiz() {
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.style.pointerEvents = 'auto';
+
+            const q = quizData[currentQuizIndex];
+            document.getElementById('quiz-question').innerText = `Q${currentQuizIndex + 1}: ${q.question}`;
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('div');
+                btn.classList.add('quiz-option');
+                btn.innerText = opt;
+                btn.onclick = () => selectOption(btn, idx === q.correct);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(element, isCorrect) {
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.style.pointerEvents = 'none';
+
+            if (isCorrect) {
+                element.classList.add('correct');
+                confetti({ particleCount: 50, spread: 50, origin: { y: 0.8 } });
+                setTimeout(() => {
+                    currentQuizIndex++;
+                    if (currentQuizIndex < quizData.length) {
+                        loadQuiz();
+                    } else {
+                        document.getElementById('quiz-container').innerHTML = `
+                            <div style="text-align:center; padding: 20px;">
+                                <h3 style="color: var(--accent-gold); font-family: var(--font-serif); font-size: 1.5rem;">Score: 100% Correct! 🎉</h3>
+                                <p style="margin-top: 10px; color: var(--text-muted);">You know our love story by heart, my Future Wifey!</p>
+                            </div>
+                        `;
+                    }
+                }, 1000);
+            } else {
+                element.classList.add('wrong');
+                setTimeout(() => {
+                    optionsContainer.style.pointerEvents = 'auto';
+                }, 500);
+            }
+        }
+
+        loadQuiz();
+    </script>
+</body>
+</html>
